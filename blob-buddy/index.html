@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blob Buddy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <h1>Blob Buddy</h1>
+      <p class="app__subtitle">ADHD-friendly self-care gremlin</p>
+      <div class="app__status">
+        <span id="notifStatus">Notifications: off</span>
+        <button id="notifButton" type="button">Enable notifications</button>
+      </div>
+    </header>
+
+    <main class="app__main">
+      <section class="blob-section">
+        <div id="blob" class="blob blob--idle">
+          <div class="blob__face">
+            <div class="blob__eye blob__eye--left"></div>
+            <div class="blob__eye blob__eye--right"></div>
+            <div class="blob__mouth"></div>
+          </div>
+        </div>
+        <p id="blobMessage" class="blob__message">
+          Hi. Pick a tiny task—I'll keep time and tell you when to stop.
+        </p>
+      </section>
+
+      <section class="actions">
+        <h2>Pick a nudge</h2>
+        <div class="actions__grid">
+          <button data-category="move" type="button">Body / Stretch</button>
+          <button data-category="clean" type="button">Cleaning Sprint</button>
+          <button data-category="care" type="button">Basic Care</button>
+          <button data-category="brain" type="button">Brain Reset</button>
+          <button data-category="random" class="actions__wide" type="button">
+            Surprise me
+          </button>
+        </div>
+      </section>
+
+      <section class="timer" id="timerSection" hidden>
+        <p id="timerPrompt" class="timer__prompt"></p>
+        <div class="timer__display" id="timerDisplay">00:00</div>
+        <div class="timer__buttons">
+          <button id="timerStart" type="button">Start</button>
+          <button id="timerCancel" type="button">Cancel</button>
+        </div>
+      </section>
+
+      <section class="tiny-note">
+        <p>
+          I’ll also occasionally ping you with gentle “hey, have you moved / folded /
+          breathed?” nudges while I’m open.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
